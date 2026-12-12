@@ -61,7 +61,8 @@ ZaBaDeV también incluye una primera versión de su propio agente de terminal co
 
 ```bash
 ollama pull qwen2.5-coder:7b
-zabadev agent
+zabadev gui   # interfaz gráfica local en el navegador
+# o: zabadev agent  # terminal
 ```
 
 ## Quick Start

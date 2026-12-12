@@ -40,3 +40,25 @@ También existen adaptadores experimentales para `openai/`, `google/`, `groq/`, 
 - No abras proyectos no fiables sin aislamiento de sistema operativo. Archivos y salidas pueden contener instrucciones maliciosas. No apruebes acceso a credenciales ni acciones que no comprendas; revisa el diff y prueba los cambios.
 - Esta versión es experimental: herramientas de lectura y escritura de archivos y shell, respuestas en streaming e historial en memoria durante la sesión. No incluye memoria persistente, búsqueda integrada, edición por parches, interfaz gráfica, sandbox ni instalación automática de Ollama/modelos. El shell permite buscar texto con herramientas del sistema tras aprobación.
 - La confirmación es por llamada; hay un límite de 20 rondas de herramientas por petición para evitar bucles. La lectura y salida de comandos están limitadas a 1 MiB; las operaciones shell tienen un plazo de dos minutos. La calidad depende del modelo.
+
+## Interfaz gráfica: ZaBaDeV Studio
+
+Desde la carpeta del proyecto con el que quieras trabajar, ejecuta:
+
+```powershell
+go install ./cmd/zabadev
+zabadev gui
+```
+
+Se abrirá una interfaz en tu navegador. Si no se abre automáticamente, copia la dirección completa que aparece en la terminal. Déjala abierta mientras uses la aplicación y ciérrala con `Ctrl+C` al terminar. Para usar otro modelo ya descargado: `zabadev gui --model ollama/nombre-del-modelo`. El modo de terminal `zabadev agent` sigue disponible.
+
+### Si Windows dice que la conexión fue rechazada
+
+Ese mensaje significa que no hay un servidor Ollama escuchando en el puerto indicado; no significa que hayas escrito mal el saludo.
+
+1. Abre **Ollama** desde el menú Inicio de Windows y espera a que arranque. Si no aparece, comprueba que esté instalado. Alternativamente ejecuta `ollama serve` en una terminal y mantenla abierta; si indica que el puerto ya está ocupado, no arranques una segunda instancia.
+2. En **otra terminal**, ejecuta `ollama pull qwen2.5-coder:7b` y espera a que finalice la descarga. Se necesitan conexión, espacio en disco y suficiente memoria.
+3. Ejecuta `ollama list` para comprobar que aparece el modelo. Vuelve a Studio y pulsa **Volver a comprobar**.
+4. Si configuraste `OLLAMA_HOST`, comprueba que apunta al servidor correcto; por defecto se usa el servidor local. Studio no instala ni arranca Ollama por sí solo.
+
+Studio es una interfaz web local experimental, no una aplicación nativa ni un servicio público. Escucha únicamente en `127.0.0.1`, usa una URL con token de sesión y solicita confirmación para cada herramienta. No compartas esa URL: quien la posea tiene acceso al agente mientras esté abierto. Los datos de la conversación se guardan solo en memoria hasta que cierres el proceso; recargar la página no los recupera visualmente. El botón **Nueva conversación** reinicia el historial del servidor. Las mismas advertencias sobre shell, archivos y proveedores remotos anteriores se aplican también aquí.

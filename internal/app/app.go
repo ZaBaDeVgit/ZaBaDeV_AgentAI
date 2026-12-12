@@ -49,6 +49,8 @@ func RunArgs(args []string, stdout io.Writer) error {
 	}
 
 	switch args[0] {
+	case "gui":
+		return agent.RunGUI(context.Background(), args[1:], stdout)
 	case "agent":
 		return agent.Run(context.Background(), args[1:], os.Stdin, stdout)
 	case "version", "--version", "-v":
