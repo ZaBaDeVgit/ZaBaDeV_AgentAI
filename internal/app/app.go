@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/zabadev/agent-ai/internal/agent"
 	"github.com/zabadev/agent-ai/internal/backup"
 	"github.com/zabadev/agent-ai/internal/cli"
 	"github.com/zabadev/agent-ai/internal/system"
@@ -48,6 +49,8 @@ func RunArgs(args []string, stdout io.Writer) error {
 	}
 
 	switch args[0] {
+	case "agent":
+		return agent.Run(context.Background(), args[1:], os.Stdin, stdout)
 	case "version", "--version", "-v":
 		_, _ = fmt.Fprintf(stdout, "gentle-ai %s\n", Version)
 		return nil

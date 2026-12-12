@@ -55,6 +55,15 @@
 
 ---
 
+## Agente local experimental
+
+ZaBaDeV también incluye una primera versión de su propio agente de terminal con Ollama y confirmación de herramientas. No incluye modelo propio: ejecuta modelos compatibles en tu equipo. Consulta la [guía en español](docs/agente-local.md) para instalación, requisitos, costes y seguridad.
+
+```bash
+ollama pull qwen2.5-coder:7b
+zabadev agent
+```
+
 ## Quick Start
 
 ### Prerequisites
